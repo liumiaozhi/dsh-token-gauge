@@ -26,6 +26,9 @@ export function apply(ctx) {
     const disposeRoute = ctx.webServer.register({
       kind: 'exact',
       path: ROUTE,
+      // Since DSH 0.2.2-rc.2 WebServer routes default to `required`; this one
+      // was public before that change and guards itself with isLoopback below.
+      auth: 'anonymous',
       handler: async (req, res) => {
         if (req.method !== 'GET') {
           send(res, 405, { error: 'method not allowed' });

@@ -46,9 +46,9 @@ git clone https://github.com/liumiaozhi/dsh-token-gauge.git
 dsh plugin --profile web add "link:<absolute-path-to-repo>"
 ```
 
-> If npm still serves an older `dsh-token-gauge`, install from source until 1.1.0 is published.
+> 1.2.0 requires DSH `>=0.3.0-rc.5 <0.4.0-0`; stay on 1.1.1 for DSH 0.2.x.
 
-Restart or hard-refresh DSH Web. The card replaces the original billing trigger at the same sidebar-footer slot without needing that plugin.
+Restart or hard-refresh DSH. The card appears at the sidebar footer. On DSH 0.2.x it overrides the shipped billing trigger at the same slot; DSH 0.3 removed that built-in card, so the gauge now shows as its own entry. Neither case needs a billing plugin.
 
 ## Usage
 
@@ -88,11 +88,20 @@ The release process (version rules, pre-flight checks, `NPM_TOKEN` setup, rollba
 
 ## Compatibility
 
+- DSH `>=0.3.0-rc.5 <0.4.0-0` (verified on 0.3.0-rc.5); use 1.1.1 on 0.2.x.
 - DSH Web (`platform: web`), requiring `@deepseek-ai/dsh-client-ui-sidebar` and `@deepseek-ai/dsh-client-ui-session`.
 - Host half uses DSH's built-in `sessionPersistence` and `webServer`; no billing plugin.
 - Preview images are generated from the actual component styles with sample data.
 
 ## Changelog
+
+### 1.2.0
+
+- Support DSH 0.3.0-rc.5: `engines.dsh` is now `>=0.3.0-rc.5 <0.4.0-0`. DSH compares the range as real semver with `includePrerelease`, so the old `<0.3.0-0` ceiling rejected the whole 0.3 line and the plugin was disabled as `incompatible-version`.
+- Strip the UTF-8 BOM from `cordis.patch.yml`: DSH 0.3's loader parses YAML 1.2 strictly and rejected the overlay with `Unexpected scalar at node end`.
+- Adopt the WebServer route auth introduced in DSH 0.2.2-rc.2: `/api/token-gauge/usage-stats` declares `auth: 'anonymous'` explicitly (the handler still allows loopback requests only), so the card can load its data under 0.3's `required` default.
+- Ship `screenshots.json` in the npm package.
+- DSH 0.3 no longer has the built-in billing card seat; the gauge now appears as its own sidebar entry.
 
 ### 1.1.1
 

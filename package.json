@@ -1,6 +1,6 @@
 {
   "name": "dsh-token-gauge",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Self-contained car-dashboard style Token gauge for DeepSeek Harness: live token speed, session/today usage, spend and cache hit rate, with four skins and two layouts.",
   "displayName": "费用仪表盘 / Token Gauge",
   "type": "module",
@@ -21,6 +21,7 @@
     "README.md",
     "README.en.md",
     "LICENSE",
+    "screenshots.json",
     "screenshots/*.png"
   ],
   "keywords": [
@@ -48,7 +49,7 @@
   },
   "engines": {
     "node": ">=22.19.0",
-    "dsh": ">=0.2.0-rc.1 <0.3.0-0"
+    "dsh": ">=0.3.0-rc.5 <0.4.0-0"
   },
   "dsh": {
     "bundle": {
@@ -64,11 +65,9 @@
       ]
     },
     "compatibility": {
-      "dsh": ">=0.2.0-rc.1 <0.3.0-0",
+      "dsh": ">=0.3.0-rc.5 <0.4.0-0",
       "dshReleases": {
-        "0.2.1-rc.3": "compatible",
-        "0.2.1-rc.2": "unknown",
-        "0.2.0-rc.2": "unknown"
+        "0.3.0-rc.5": "compatible"
       }
     }
   }

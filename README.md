@@ -47,9 +47,9 @@ git clone https://github.com/liumiaozhi/dsh-token-gauge.git
 dsh plugin --profile web add "link:<本仓库绝对路径>"
 ```
 
-> npm 上的 `dsh-token-gauge` 若仍为旧版，请先用源码安装；发布 1.1.0 后可直接按名称安装。
+> 1.2.0 起要求 DSH `>=0.3.0-rc.5 <0.4.0-0`；DSH 0.2.x 请继续使用 1.1.1。
 
-安装后重启或硬刷新 DSH Web，侧边栏底部会出现「费用仪表盘」。插件以 slot 优先级覆盖原计费卡片，但不需要计费插件本身。
+安装后重启或硬刷新 DSH，侧边栏底部会出现「费用仪表盘」。DSH 0.2.x 中它以 slot 优先级覆盖原计费卡片，0.3 起该内置卡片已移除，仪表盘作为独立入口显示；两种情况下都不需要计费插件本身。
 
 ## 使用
 
@@ -107,12 +107,21 @@ dsh plugin --profile web add "link:$PWD"
 
 ## 兼容与限制
 
+- 需要 DSH `>=0.3.0-rc.5 <0.4.0-0`（已在 0.3.0-rc.5 实测）；0.2.x 继续使用 1.1.1。
 - 面向 DSH Web（`platform: web`），需要 `@deepseek-ai/dsh-client-ui-sidebar` 与 `@deepseek-ai/dsh-client-ui-session`。
 - Host 半边依赖 DSH 自带的 `sessionPersistence` 与 `webServer` 服务；不需要计费插件。
 - 缓存命中率低于 70% 时指针停在 70% 刻度，中央数字保留真实值，避免表盘外推。
 - README 图片为按实际组件样式生成的示例预览，数据为演示值。
 
 ## 更新日志
+
+### 1.2.0
+
+- 适配 DSH 0.3.0-rc.5：`engines.dsh` 改为 `>=0.3.0-rc.5 <0.4.0-0`。DSH 按真实 semver（含 `includePrerelease`）比较，旧的 `<0.3.0-0` 上界会把整个 0.3 系拒掉，插件因此被判 `incompatible-version` 并禁用。
+- 去掉 `cordis.patch.yml` 的 UTF-8 BOM：DSH 0.3 的加载器以 YAML 1.2 严格解析，BOM 会让 overlay 报 `Unexpected scalar at node end`，安装被拒。
+- 适配 DSH 0.2.2-rc.2 起的 WebServer 路由鉴权：`/api/token-gauge/usage-stats` 显式声明 `auth: 'anonymous'`（路由自身仍只放行回环地址请求），避免 0.3 下默认 `required` 让卡片取不到数据。
+- `screenshots.json` 加入 npm 包文件列表。
+- DSH 0.3 已移除内置计费卡片座位，仪表盘现在作为独立入口显示。
 
 ### 1.1.1
 
