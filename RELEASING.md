@@ -156,6 +156,9 @@ npm deprecate dsh-token-gauge@1.2.0 "启动失败，请升级到 1.2.1"
 | `Connection was reset` / 超时（git push） | 到 GitHub 的连接不稳定 | 用更宽容的传输参数重试：`git -c http.version=HTTP/1.1 -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 push origin main` |
 | Actions 报 tag 与版本不一致 | 忘记 bump `package.json` 或标签打错 | 改版本重新提交，删标签重打：`git tag -d v1.2.0 && git push origin :refs/tags/v1.2.0` |
 | 插件装上后 DSH 起不来 | 客户端注册 id 不等于包名，或声明的兼容范围与实际运行时冲突 | 按上文自检 1、2 修复后发补丁版 |
+| DSH 0.3 下插件被 `incompatible-version` 禁用 | `engines.dsh` 上界还是 `<0.3.0-0`，而 DSH 0.3 的兼容性按 `includePrerelease` 比较 | 改到 `>=0.3.0-rc.5 <0.4.0-0` 并实测；0.2.x 留在 1.1.1 |
+| 安装报 `failed to parse overlay … Unexpected scalar at node end` | `cordis.patch.yml` 带 UTF-8 BOM，DSH 0.3 的加载器以 YAML 1.2 严格解析 | 把 overlay 存成无 BOM 的 UTF-8 |
+| 卡片一直显示 `--`，`/api/token-gauge/usage-stats` 返回 401 | DSH 0.2.2-rc.2 起 WebServer 路由默认 `auth: 'required'` | 路由显式声明 `auth: 'anonymous'`（handler 自己的回环校验保留） |
 | `npm view` 查不到刚发布的版本 | 注册表读取路径传播延迟（通常几十秒） | 直接查 `https://registry.npmjs.org/dsh-token-gauge` 原始 JSON 确认 |
 
 ## 版本策略
