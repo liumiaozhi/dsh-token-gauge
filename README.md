@@ -47,7 +47,7 @@ git clone https://github.com/liumiaozhi/dsh-token-gauge.git
 dsh plugin --profile web add "link:<本仓库绝对路径>"
 ```
 
-> 1.2.0 起要求 DSH `>=0.3.0-rc.5 <0.4.0-0`；DSH 0.2.x 请继续使用 1.1.1。
+> 1.2.1 起要求 DSH `>=0.3.0-rc.5 <0.5.0-0`；DSH 0.2.x 请继续使用 1.1.1。
 
 安装后重启或硬刷新 DSH，侧边栏底部会出现「费用仪表盘」。DSH 0.2.x 中它以 slot 优先级覆盖原计费卡片，0.3 起该内置卡片已移除，仪表盘作为独立入口显示；两种情况下都不需要计费插件本身。
 
@@ -107,13 +107,18 @@ dsh plugin --profile web add "link:$PWD"
 
 ## 兼容与限制
 
-- 需要 DSH `>=0.3.0-rc.5 <0.4.0-0`（已在 0.3.0-rc.5 实测）；0.2.x 继续使用 1.1.1。
+- 需要 DSH `>=0.3.0-rc.5 <0.5.0-0`（已在 0.3.0-rc.5、0.4.0-rc.2 实测）；0.2.x 继续使用 1.1.1。
 - 面向 DSH Web（`platform: web`），需要 `@deepseek-ai/dsh-client-ui-sidebar` 与 `@deepseek-ai/dsh-client-ui-session`。
 - Host 半边依赖 DSH 自带的 `sessionPersistence` 与 `webServer` 服务；不需要计费插件。
 - 缓存命中率低于 70% 时指针停在 70% 刻度，中央数字保留真实值，避免表盘外推。
 - README 图片为按实际组件样式生成的示例预览，数据为演示值。
 
 ## 更新日志
+
+### 1.2.1
+
+- 适配 DSH 0.4.0-rc.2：`engines.dsh` / `dsh.compatibility.dsh` 放宽为 `>=0.3.0-rc.5 <0.5.0-0`。DSH 仍按 `includePrerelease` 比较 semver，原来的上界 `<0.4.0-0` 会把整条 0.4 线拒之门外，bundle 被判 `incompatible-version` 并禁用。
+- 对照 0.4 升级指南核对：`webServer.register`、`sessionPersistence` 读取、`sidebar.footer.action` 槽位、`sessions.binding().eventSource`、`locale.register` 均未变。0.4.0-rc.2 实测 `/api/token-gauge/usage-stats` 返回 200，Client `usage-billing` 槽位 active，侧边栏卡片与实时速度正常。
 
 ### 1.2.0
 

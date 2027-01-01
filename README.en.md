@@ -46,7 +46,7 @@ git clone https://github.com/liumiaozhi/dsh-token-gauge.git
 dsh plugin --profile web add "link:<absolute-path-to-repo>"
 ```
 
-> 1.2.0 requires DSH `>=0.3.0-rc.5 <0.4.0-0`; stay on 1.1.1 for DSH 0.2.x.
+> 1.2.1 requires DSH `>=0.3.0-rc.5 <0.5.0-0`; stay on 1.1.1 for DSH 0.2.x.
 
 Restart or hard-refresh DSH. The card appears at the sidebar footer. On DSH 0.2.x it overrides the shipped billing trigger at the same slot; DSH 0.3 removed that built-in card, so the gauge now shows as its own entry. Neither case needs a billing plugin.
 
@@ -88,12 +88,17 @@ The release process (version rules, pre-flight checks, `NPM_TOKEN` setup, rollba
 
 ## Compatibility
 
-- DSH `>=0.3.0-rc.5 <0.4.0-0` (verified on 0.3.0-rc.5); use 1.1.1 on 0.2.x.
+- DSH `>=0.3.0-rc.5 <0.5.0-0` (verified on 0.3.0-rc.5 and 0.4.0-rc.2); use 1.1.1 on 0.2.x.
 - DSH Web (`platform: web`), requiring `@deepseek-ai/dsh-client-ui-sidebar` and `@deepseek-ai/dsh-client-ui-session`.
 - Host half uses DSH's built-in `sessionPersistence` and `webServer`; no billing plugin.
 - Preview images are generated from the actual component styles with sample data.
 
 ## Changelog
+
+### 1.2.1
+
+- Support DSH 0.4.0-rc.2: `engines.dsh` and `dsh.compatibility.dsh` are widened to `>=0.3.0-rc.5 <0.5.0-0`. DSH still compares the range as semver with `includePrerelease`; the old `0.4.0-0` ceiling rejected the whole 0.4 line and the bundle was disabled as `incompatible-version`.
+- Checked against the 0.4 upgrade guides: `webServer.register`, `sessionPersistence` reads, the `sidebar.footer.action` slot, `sessions.binding().eventSource` and `locale.register` are unchanged. On 0.4.0-rc.2 the usage-stats route returns 200, the `usage-billing` Client slot is active, and the sidebar card with its live speed gauge renders normally.
 
 ### 1.2.0
 
